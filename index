@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APA Bootcamp – Week 1</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --accent: #2563eb;
+      --good-bg: #ecfdf5;
+      --good-border: #10b981;
+      --bad-bg: #fef2f2;
+      --bad-border: #ef4444;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+
+    .hero { margin-bottom: 20px; }
+    .card { margin-bottom: 16px; }
+
+    h1, h2, h3 { margin-top: 0; }
+    h1 { font-size: 1.8rem; margin-bottom: 8px; }
+    h2 { font-size: 1.2rem; }
+
+    .muted { color: var(--muted); }
+
+    .pill-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+    }
+
+    .choices {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .choice {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease;
+    }
+
+    .choice:hover, .choice:focus-within {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .choice input { margin-right: 10px; }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    button.secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      margin-top: 16px;
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .feedback.good {
+      display: block;
+      background: var(--good-bg);
+      border-color: var(--good-border);
+    }
+
+    .feedback.bad {
+      display: block;
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+    }
+
+    .feedback.warn {
+      display: block;
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    .feedback h3 {
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .progress {
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .stat {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .stat-number {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .explain-box {
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      margin-top: 12px;
+    }
+
+    .footer-note {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 14px; }
+      h1 { font-size: 1.45rem; }
+      .question-text { font-size: 1.03rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>APA Bootcamp – Week 1</h1>
+      <p><strong>Focus:</strong> Does this sentence need a citation?</p>
+      <p class="muted">Rule of thumb: common knowledge usually does <strong>not</strong> need a citation. A specific statistic, study, expert claim, or borrowed idea usually <strong>does</strong>.</p>
+      <div class="pill-row">
+        <div class="pill">1 short sentence at a time</div>
+        <div class="pill">Immediate feedback</div>
+        <div class="pill">Built for GitHub Pages</div>
+      </div>
+      <div class="progress" aria-label="Progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <p class="footer-note" id="progressText">Question 1 of 8</p>
+    </section>
+
+    <section class="card" id="quizCard">
+      <h2>Try it</h2>
+      <div id="questionArea"></div>
+      <div class="feedback" id="feedbackBox"></div>
+      <div class="controls">
+        <button id="checkBtn">Check Answer</button>
+        <button class="secondary" id="nextBtn" disabled>Next</button>
+        <button class="secondary" id="restartBtn">Restart</button>
+      </div>
+    </section>
+
+    <section class="card" id="summaryCard" hidden>
+      <h2>Session Summary</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="muted">Correct</div>
+          <div class="stat-number" id="correctCount">0</div>
+        </div>
+        <div class="stat">
+          <div class="muted">Total</div>
+          <div class="stat-number" id="totalCount">0</div>
+        </div>
+        <div class="stat">
+          <div class="muted">Main Pattern</div>
+          <div class="stat-number" id="patternLabel" style="font-size:1rem; font-weight:600;">—</div>
+        </div>
+      </div>
+      <div class="explain-box" id="summaryFeedback"></div>
+      <div class="controls">
+        <button id="playAgainBtn">Play Again</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        text: "Handwashing reduces the spread of infection.",
+        answer: "no",
+        category: "common-knowledge",
+        explanation: "This is broadly known professional and public-health knowledge. In most introductory writing situations, it does not need a citation unless your instructor requires a source for all factual claims.",
+        whyRight: "You recognized common knowledge rather than a specific borrowed claim.",
+        whyWrong: "This sentence states a general, widely accepted fact. It does not point to a specific study, statistic, or author."
+      },
+      {
+        text: "A 2023 CDC report found that nearly half of U.S. adults have hypertension.",
+        answer: "yes",
+        category: "statistic",
+        explanation: "This needs a citation because it includes a specific statistic tied to a source and date.",
+        whyRight: "You correctly identified a source-based statistic, which requires citation.",
+        whyWrong: "Specific numbers, dates, studies, and reports almost always need citation because readers must be able to locate the source."
+      },
+      {
+        text: "Florence Nightingale is associated with reforms in hospital sanitation.",
+        answer: "no",
+        category: "historical-common-knowledge",
+        explanation: "This is generally treated as common historical knowledge in an introductory class. It usually does not require a citation unless you are discussing a specialized interpretation.",
+        whyRight: "You treated this as common historical knowledge rather than a specialized borrowed claim.",
+        whyWrong: "Not every historical statement needs citation. Widely known historical facts are often treated as common knowledge."
+      },
+      {
+        text: "Researchers have argued that sleep deprivation increases the likelihood of medication errors among nurses.",
+        answer: "yes",
+        category: "research-claim",
+        explanation: "This sentence reports a research-based claim. Even without a number, it presents an idea that should be traced to a source.",
+        whyRight: "You noticed this is not just a general fact. It is a research-backed claim that belongs to other writers.",
+        whyWrong: "Claims framed as what researchers argue, find, or suggest generally require citation, even when no exact statistic appears."
+      },
+      {
+        text: "The heart pumps blood through the body.",
+        answer: "no",
+        category: "basic-fact",
+        explanation: "This is basic background knowledge. It does not usually require citation.",
+        whyRight: "You identified a foundational fact that most readers would recognize as common knowledge.",
+        whyWrong: "Basic background facts are usually not cited unless your instructor has assigned a very source-heavy format."
+      },
+      {
+        text: "According to the World Health Organization, vaccine hesitancy remains a major global health challenge.",
+        answer: "yes",
+        category: "attributed-claim",
+        explanation: "This needs citation because the sentence explicitly borrows an idea from a named organization.",
+        whyRight: "You saw that the sentence attributes an idea to a specific source, so the source must be cited.",
+        whyWrong: "When a sentence says 'according to' a specific source, it is a direct signal that citation is needed."
+      },
+      {
+        text: "Many nursing students feel anxious about academic writing.",
+        answer: "warn",
+        category: "context-dependent",
+        explanation: "This is context-dependent. In casual discussion it may not need citation, but in formal academic writing, a broad claim about a group often should be supported by evidence.",
+        whyRight: "You recognized that some sentences fall into a gray area and depend on context, assignment expectations, and how precise the claim is.",
+        whyWrong: "This is not as clear-cut as a statistic or a basic fact. Broad claims about populations are often stronger when supported with evidence."
+      },
+      {
+        text: "A randomized controlled trial showed that a structured discharge plan reduced hospital readmissions.",
+        answer: "yes",
+        category: "study",
+        explanation: "This sentence refers to a specific kind of study and its result, so citation is required.",
+        whyRight: "You correctly recognized a study-based finding, which always needs a source.",
+        whyWrong: "References to a trial, study, report, or experiment require citation because the reader needs to know which study produced the claim."
+      }
+    ];
+
+    let current = 0;
+    let correct = 0;
+    let answered = false;
+    let missedPatterns = {};
+
+    const questionArea = document.getElementById('questionArea');
+    const feedbackBox = document.getElementById('feedbackBox');
+    const checkBtn = document.getElementById('checkBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const playAgainBtn = document.getElementById('playAgainBtn');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const quizCard = document.getElementById('quizCard');
+    const summaryCard = document.getElementById('summaryCard');
+
+    function renderQuestion() {
+      answered = false;
+      feedbackBox.className = 'feedback';
+      feedbackBox.innerHTML = '';
+      nextBtn.disabled = true;
+
+      const q = questions[current];
+      questionArea.innerHTML = `
+        <p class="question-text">${q.text}</p>
+        <div class="choices" role="radiogroup" aria-label="Citation decision">
+          <label class="choice"><input type="radio" name="answer" value="yes"> Citation needed</label>
+          <label class="choice"><input type="radio" name="answer" value="no"> No citation needed</label>
+          <label class="choice"><input type="radio" name="answer" value="warn"> It depends / not sure</label>
+        </div>
+      `;
+
+      const pct = (current / questions.length) * 100;
+      progressBar.style.width = pct + '%';
+      progressText.textContent = `Question ${current + 1} of ${questions.length}`;
+    }
+
+    function getSelected() {
+      const checked = document.querySelector('input[name="answer"]:checked');
+      return checked ? checked.value : null;
+    }
+
+    function buildFeedback(q, selected) {
+      const exact = selected === q.answer;
+      let level = 'bad';
+      let heading = 'Not quite.';
+      let message = q.whyWrong;
+
+      if (exact) {
+        level = q.answer === 'warn' ? 'warn' : 'good';
+        heading = q.answer === 'warn' ? 'Reasonable answer.' : 'Correct.';
+        message = q.whyRight;
+      } else if (selected === 'warn' && q.answer !== 'warn') {
+        level = 'warn';
+        heading = 'Partly reasonable, but be more decisive.';
+        message = 'This sentence has a clearer answer than it first appears. Try to decide whether it is common knowledge or a source-based claim.';
+      }
+
+      return `
+        <h3>${heading}</h3>
+        <p><strong>Your choice:</strong> ${labelFor(selected)}</p>
+        <p><strong>Best answer:</strong> ${labelFor(q.answer)}</p>
+        <p>${message}</p>
+        <p><strong>Why:</strong> ${q.explanation}</p>
+      `;
+    }
+
+    function labelFor(value) {
+      if (value === 'yes') return 'Citation needed';
+      if (value === 'no') return 'No citation needed';
+      return 'It depends / not sure';
+    }
+
+    function checkAnswer() {
+      if (answered) return;
+
+      const selected = getSelected();
+      if (!selected) {
+        feedbackBox.className = 'feedback warn';
+        feedbackBox.innerHTML = '<h3>Select an answer first.</h3><p>Pick one option before checking your response.</p>';
+        return;
+      }
+
+      const q = questions[current];
+      const exact = selected === q.answer;
+      const almost = selected === 'warn' && q.answer !== 'warn';
+
+      if (exact) {
+        correct += 1;
+      } else {
+        missedPatterns[q.category] = (missedPatterns[q.category] || 0) + 1;
+      }
+
+      feedbackBox.className = 'feedback ' + (exact ? (q.answer === 'warn' ? 'warn' : 'good') : (almost ? 'warn' : 'bad'));
+      feedbackBox.innerHTML = buildFeedback(q, selected);
+      answered = true;
+      nextBtn.disabled = false;
+    }
+
+    function nextQuestion() {
+      if (!answered) return;
+      current += 1;
+      if (current >= questions.length) {
+        showSummary();
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function mostMissedPattern() {
+      const entries = Object.entries(missedPatterns);
+      if (!entries.length) return 'Solid overall pattern recognition';
+      entries.sort((a, b) => b[1] - a[1]);
+      const key = entries[0][0];
+      const map = {
+        'common-knowledge': 'Common knowledge vs. citation',
+        'historical-common-knowledge': 'Historical common knowledge',
+        'research-claim': 'Research claims need citation',
+        'study': 'Study results need citation',
+        'statistic': 'Statistics need citation',
+        'attributed-claim': 'Attributed ideas need citation',
+        'context-dependent': 'Gray-area claims'
+      };
+      return map[key] || 'Pattern recognition';
+    }
+
+    function summaryMessage() {
+      const score = Math.round((correct / questions.length) * 100);
+      if (score >= 88) {
+        return 'You are already seeing the core APA pattern clearly. Keep watching for statistics, named organizations, studies, and research-based claims. Those nearly always need citation.';
+      }
+      if (score >= 63) {
+        return 'Your main next step is to separate common knowledge from source-based claims more consistently. Ask: Is this a widely known fact, or does it come from a specific study, report, expert, or organization?';
+      }
+      return 'Your results suggest that citation still feels somewhat unstable. That is normal. Focus on one decision rule: if the sentence includes a study, statistic, date, report, expert claim, or borrowed idea, cite it.';
+    }
+
+    function showSummary() {
+      quizCard.hidden = true;
+      summaryCard.hidden = false;
+      progressBar.style.width = '100%';
+      progressText.textContent = 'Complete';
+      document.getElementById('correctCount').textContent = String(correct);
+      document.getElementById('totalCount').textContent = String(questions.length);
+      document.getElementById('patternLabel').textContent = mostMissedPattern();
+      document.getElementById('summaryFeedback').innerHTML = `
+        <p><strong>Feedback:</strong> ${summaryMessage()}</p>
+        <p><strong>Remember:</strong> APA is not mainly about punctuation. It starts with a judgment call: does this sentence rely on a source the reader should be able to trace?</p>
+      `;
+    }
+
+    function resetQuiz() {
+      current = 0;
+      correct = 0;
+      answered = false;
+      missedPatterns = {};
+      quizCard.hidden = false;
+      summaryCard.hidden = true;
+      renderQuestion();
+    }
+
+    checkBtn.addEventListener('click', checkAnswer);
+    nextBtn.addEventListener('click', nextQuestion);
+    restartBtn.addEventListener('click', resetQuiz);
+    playAgainBtn.addEventListener('click', resetQuiz);
+
+    renderQuestion();
+  </script>
+</body>
+</html>
